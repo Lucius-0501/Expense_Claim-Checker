@@ -1,0 +1,11 @@
+COPPER PAN FOOD COURT
+ST# 3762  TE# 3
+Receipt No: b7737843
+Date: 10/04/2026
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   113.14   113.14
+Lime Soda         1    75.43    75.43
+Sub Total : 188.57
+GST : 9.43
+Total: 198.00
+# THANK YOU #

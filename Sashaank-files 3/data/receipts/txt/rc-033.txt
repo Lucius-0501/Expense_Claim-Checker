@@ -1,0 +1,11 @@
+COPPER PAN FOOD COURT
+ST# 8014  TE# 8
+Receipt No: B6914449
+Date: 29/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1    96.57    96.57
+Filter Coffee     1    64.38    64.38
+Sub Total : 160.95
+GST : 8.05
+Total: 169.00
+# THANK YOU #

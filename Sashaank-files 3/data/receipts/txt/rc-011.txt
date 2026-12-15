@@ -1,0 +1,15 @@
+COPPER PAN FOOD COURT
+(DEMO-000000-X)
+63, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B0638810
+Date : 10/03/2026
+Cashier : USER
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   271.43   271.43
+Butter Milk       1   180.95   180.95
+Sub Total : 452.38
+GST : 22.62
+Grand Total : Rs 475.00

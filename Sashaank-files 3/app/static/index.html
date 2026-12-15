@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>let t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Claim Review</title>
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--field:#fff;--ink:#111827;--mute:#5f6877;--line:#e3e6eb;--strong:#c9ced7;
+--side:#0f1b33;--sideink:#aab4c8;--accent:#1d4e9e;--accentink:#fff;--link:#1d4e9e;
+--ok:#14673f;--okbg:#e8f4ed;--no:#9f1f1f;--nobg:#fbecec;--ask:#825500;--askbg:#fdf4e0;--shadow:0 1px 2px #1018280f,0 4px 16px #1018280a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c111b;--card:#141b29;--field:#0f1623;--ink:#e6e9f0;--mute:#98a2b6;--line:#243047;--strong:#33415e;
+--side:#080c14;--sideink:#8f9ab0;--accent:#5b8def;--accentink:#08101f;--link:#8fb2f5;
+--ok:#6fd3a0;--okbg:#10291f;--no:#f49a9a;--nobg:#32171b;--ask:#f0c464;--askbg:#2e2412;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:var(--sideink);padding:24px 14px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+.brand{padding:0 10px;color:#fff;font-size:16px;font-weight:600;line-height:1.3}
+.brand small{display:block;color:var(--sideink);font-weight:400;font-size:12px;margin-top:4px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{background:none;border:0;border-radius:6px;padding:10px 12px;font:inherit;color:var(--sideink);text-align:left;cursor:pointer}
+nav button:hover{background:#ffffff0f;color:#fff}nav button.on{background:#ffffff1a;color:#fff;font-weight:600}
+.foot{margin-top:auto;padding:0 10px;font-size:12px;display:flex;flex-direction:column;gap:12px}
+.themes{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ffffff2e;border-radius:6px;padding:2px}
+.themes button{border:0;background:none;color:var(--sideink);font:inherit;padding:5px;border-radius:4px;cursor:pointer}
+.themes button[aria-pressed=true]{background:#fff;color:#0f1b33;font-weight:600}
+main{padding:28px 32px;width:100%;max-width:1240px}
+.title{margin-bottom:20px}.title h1{margin:0;font-size:22px;font-weight:600}.title p{margin:2px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;box-shadow:var(--shadow)}
+.stat span{color:var(--mute);font-size:12px}.stat b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;box-shadow:var(--shadow)}
+h2{font-size:15px;font-weight:600;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:20px 0 12px}h3:first-of-type{margin-top:0}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;align-items:end}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:5px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--strong);border-radius:6px;font:inherit;color:var(--ink);background:var(--field)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+textarea{min-height:170px;font:13px/1.6 Consolas,monospace;resize:vertical}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto}.check label{margin:0}
+.actions{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{padding:9px 20px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accentink);font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--link);border-color:var(--strong)}.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.6;cursor:wait}
+.verdict{border-radius:8px;padding:18px;margin-bottom:16px;border:1px solid currentColor}.verdict b{display:block;font-size:21px}
+.approve{background:var(--okbg);color:var(--ok)}.reject{background:var(--nobg);color:var(--no)}.needs_info{background:var(--askbg);color:var(--ask)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.tag{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.muted{color:var(--mute)}.err{color:var(--no);margin-top:10px}.scroll{overflow-x:auto;max-height:65vh}
+[hidden]{display:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:1fr}}
+@media(max-width:760px){body{display:block}aside{position:static;height:auto}nav{flex-direction:row;flex-wrap:wrap}main{padding:18px}.row{grid-template-columns:1fr}.row>div{grid-column:auto!important}.stats{grid-template-columns:1fr 1fr}}
+.flags{margin:14px 0 0;padding:0;list-style:none}.flags li{background:var(--askbg);color:var(--ask);border-radius:6px;padding:8px 12px;margin-bottom:6px}
+.pass{color:var(--ok)}.fail{color:var(--no)}.hold{color:var(--ask)}.skipped{color:var(--mute)}
+</style>
+</head>
+<body>
+<aside>
+<div class="brand">Expense Claim Review<small>Finance operations</small></div>
+<nav>
+  <button class="on" data-tab="new">New claim</button>
+  <button data-tab="queue">Review queue</button>
+  <button data-tab="log">Reviewed claims</button>
+  <button data-tab="hist">Past claim records</button>
+  <button data-tab="policy">Reimbursement policy</button>
+</nav>
+<div class="foot">
+  <div class="themes" role="group" aria-label="Colour theme"><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button></div>
+  <span id="ver">Connecting…</span>
+</div>
+</aside>
+<main>
+<div class="title"><h1 id="ptitle">New claim</h1><p id="psub">Submit a bill for review against the reimbursement policy.</p></div>
+<div class="stats">
+  <div class="stat"><span>Reviewed this session</span><b id="n_all">0</b></div>
+  <div class="stat"><span>Approved</span><b id="n_approve">0</b></div>
+  <div class="stat"><span>Rejected</span><b id="n_reject">0</b></div>
+  <div class="stat"><span>Need information</span><b id="n_needs_info">0</b></div>
+</div>
+<section id="new" class="grid">
+  <form class="card" id="form">
+    <h2>Claim details</h2>
+    <h3>Employee</h3>
+    <div class="row">
+      <div><label for="claim_id">Claim ID</label><input id="claim_id" required maxlength="64"></div>
+      <div><label for="employee_id">Employee ID</label><input id="employee_id" required maxlength="64"></div>
+      <div><label for="grade">Grade</label><select id="grade"><option>G1</option><option>G2</option><option>G3</option></select></div>
+    </div>
+    <h3>Trip</h3>
+    <div class="row">
+      <div><label for="travel_start">Travel from</label><input type="date" id="travel_start" required></div>
+      <div><label for="travel_end">Travel to</label><input type="date" id="travel_end" required></div>
+      <div><label for="submitted_on">Submitted on</label><input type="date" id="submitted_on" required></div>
+    </div>
+    <div class="row">
+      <div style="grid-column:span 2"><label for="trip_purpose">Purpose of trip</label><input id="trip_purpose" required maxlength="200"></div>
+      <div><label for="category">Expense type</label><select id="category"><option value="">Read from bill</option><option value="meal">Meal</option><option value="cab">Cab</option><option value="hotel">Hotel</option><option value="train">Train</option></select></div>
+    </div>
+    <div class="check"><input type="checkbox" id="prior_approval"><label for="prior_approval">Prior approval obtained</label></div>
+    <h3>Bill</h3>
+    <label for="bill_text">Bill text</label>
+    <textarea id="bill_text" required maxlength="5000" placeholder="Paste the bill here, or attach a file below"></textarea>
+    <div style="margin-top:8px"><label for="file">Attach bill (photo, PDF or .txt). Check the text before submitting.</label><input type="file" id="file" accept=".txt,.pdf,.png,.jpg,.jpeg"></div>
+    <div class="actions">
+      <button class="btn" id="go">Submit for review</button>
+      <button class="btn alt" type="button" id="sample">Fill sample</button>
+      <button class="btn alt" type="button" id="clear">Clear</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <div class="card" aria-live="polite">
+    <h2>Decision</h2>
+    <p class="muted" id="empty">Submit a claim to see the decision.</p>
+    <div id="result" hidden>
+      <div class="verdict" id="verdict"><b id="vtext"></b><span id="vreason"></span></div>
+      <table id="meta"></table>
+      <div id="trail"><ul id="flags" class="flags"></ul><h3 style="margin-top:18px">Every rule checked</h3><table id="checks"></table></div>
+      <button class="btn alt" type="button" id="why" style="margin-top:14px">Explain this decision</button>
+      <div id="whybox" hidden><h3 style="margin-top:18px">Message to employee</h3><p id="whytext"></p><table id="clauses"></table><p class="muted" id="whysrc"></p></div>
+      <div id="fwrap"><h2 style="margin-top:22px">Details read from the bill</h2><table id="fields"></table></div>
+    </div>
+  </div>
+</section>
+<section id="queue" class="card" hidden>
+  <h2>Claims waiting for a reviewer</h2>
+  <p class="muted">The automatic decision stays on record. Your call and note are stored next to it.</p>
+  <div class="row"><div><label for="reviewer">Reviewer name</label><input id="reviewer" maxlength="64"></div></div>
+  <p class="err" id="qmsg" role="status"></p>
+  <div class="scroll"><table><thead><tr><th>Claim</th><th>Employee</th><th>Vendor</th><th>Rs</th><th>Why held</th><th>Note</th><th>Action</th></tr></thead><tbody id="qrows"></tbody></table></div>
+</section>
+<section id="log" class="card" hidden>
+  <h2>Decisions</h2>
+  <p class="muted">This list is cleared when the page is reloaded.</p>
+  <div class="scroll"><table><thead><tr><th>Claim</th><th>Employee</th><th>Decision</th><th>Rule</th><th>Reason</th></tr></thead><tbody id="logrows"></tbody></table></div>
+</section>
+<section id="hist" class="card" hidden>
+  <h2>Past claim records</h2>
+  <p class="muted">Synthetic history used for duplicate checks. Claims submitted here are not listed.</p>
+  <form id="hform" class="row">
+    <div><label for="h_emp">Employee ID</label><input id="h_emp" value="H-001" required></div>
+    <div><label for="h_from">From</label><input type="date" id="h_from" value="2025-01-01" required></div>
+    <div><label for="h_to">To</label><input type="date" id="h_to" value="2025-12-31" required></div>
+    <div><button class="btn">Search</button></div>
+  </form>
+  <p class="muted" id="hmsg"></p>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Vendor</th><th>Bill no.</th><th>Amount (Rs)</th><th>Type</th></tr></thead><tbody id="hrows"></tbody></table></div>
+</section>
+<section id="policy" class="card" hidden>
+  <h2>Reimbursement policy (version 2.1)</h2>
+  <p class="muted">Rules are checked in the order listed. Every rule is checked; the first one that does not pass decides the claim.</p>
+  <table><tbody>
+  <tr><th>R0</th><td>Vendor, bill number, date, type and total must be present.</td></tr>
+  <tr><th>R7</th><td>Amounts on the bill must agree.</td></tr>
+  <tr><th>R4</th><td>A bill already approved or paid cannot be claimed again.</td></tr>
+  <tr><th>R9</th><td>Same vendor, date and amount as an approved bill, with a different number, is held.</td></tr>
+  <tr><th>R5</th><td>Bill date must fall within the travel dates.</td></tr>
+  <tr><th>R8</th><td>Submit within 60 days of the bill date.</td></tr>
+  <tr><th>R1</th><td>Meals per day: G1 Rs 1,125; G2 Rs 1,250; G3 Rs 1,500.</td></tr>
+  <tr><th>R2</th><td>Cabs: at or after 21:00, or to or from an airport.</td></tr>
+  <tr><th>R3</th><td>Hotel per night without prior approval: G1 Rs 2,813; G2 Rs 5,625; G3 Rs 9,375.</td></tr>
+  <tr><th>R6</th><td>Train class: G1 SL, 3A or 2A; G2 and G3 also 1A.</td></tr>
+  </tbody></table>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const NAMES={approve:"Approved",reject:"Rejected",needs_info:"More information needed"};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const ago=n=>iso(new Date(Date.now()-n*864e5));
+const newId=()=>"CLM-"+Date.now().toString(36).toUpperCase();
+function row(parent,cells,head){const tr=document.createElement("tr");cells.forEach((c,i)=>{const e=document.createElement(head&&i===0?"th":"td");if(c instanceof Node)e.append(c);else e.textContent=c??"Not found";tr.append(e)});parent.append(tr)}
+function tag(d){const s=document.createElement("span");s.className="tag "+d;s.textContent=NAMES[d]||d;return s}
+async function api(url,opts){const r=await fetch(url,opts);const b=await r.json().catch(()=>({}));
+  if(!r.ok){const d=b.detail;throw new Error(Array.isArray(d)?d.map(x=>x.loc.slice(1).join(".")+": "+x.msg).join("; "):d||"Request failed ("+r.status+")")}return b}
+function reset(){$("form").reset();$("claim_id").value=newId();$("submitted_on").value=ago(0);$("travel_start").value=ago(3);$("travel_end").value=ago(1);$("err").textContent=""}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  const H={queue:["Review queue","Settle claims the rules could not decide."],new:["New claim","Submit a bill for review against the reimbursement policy."],log:["Reviewed claims","Decisions made since this page was opened."],hist:["Past claim records","Search an employee's earlier claims."],policy:["Reimbursement policy","The rules applied to every claim."]};
+  $("ptitle").textContent=H[b.dataset.tab][0];$("psub").textContent=H[b.dataset.tab][1];
+  ["new","queue","log","hist","policy"].forEach(t=>$(t).hidden=t!==b.dataset.tab);if(b.dataset.tab==="queue"){$("qmsg").textContent="";queue()}});
+function theme(m,save){document.documentElement.dataset.theme=m;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===m));if(save)try{localStorage.setItem("theme",m)}catch(e){}}
+document.querySelectorAll("[data-mode]").forEach(x=>x.onclick=()=>theme(x.dataset.mode,true));theme(document.documentElement.dataset.theme);
+$("clear").onclick=()=>{reset();$("result").hidden=true;$("empty").hidden=false};
+$("sample").onclick=()=>{reset();$("employee_id").value="E-"+Math.floor(100+Math.random()*900);$("grade").value="G2";$("trip_purpose").value="Vendor audit";$("category").value="meal";
+  const n=Math.floor(1000+Math.random()*9000);
+  $("bill_text").value=`Vendor: Demo Courtyard\nBill No: DC${n}\nDate: ${ago(2)}\nCategory: meal\nTotal: 1050.00`};
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("err").textContent="";
+  try{if(f.name.toLowerCase().endsWith(".pdf")){const d=new FormData();d.append("file",f);$("bill_text").value=(await api("/pdf-text",{method:"POST",body:d})).bill_text}
+  else if(/\.(png|jpe?g)$/i.test(f.name)){const d=new FormData();d.append("file",f);$("err").textContent="Reading photo…";$("bill_text").value=(await api("/image-text",{method:"POST",body:d})).bill_text;$("err").textContent=""}
+  else $("bill_text").value=await f.text()}catch(x){$("err").textContent=x.message}};
+let shown="";
+$("why").onclick=async()=>{const id=shown;$("why").disabled=true;$("why").textContent="Writing…";
+  try{const r=await api(`/claims/${encodeURIComponent(id)}/explain`,{method:"POST"});if(id!==shown)return;
+    $("whybox").hidden=false;$("whytext").textContent=r.message;$("clauses").textContent="";r.clauses.forEach(c=>row($("clauses"),[c.rule,c.body],true));
+    $("whysrc").textContent="Written by: "+r.source+". Clauses found by searching the policy."}
+  catch(x){$("err").textContent=x.message}
+  finally{$("why").disabled=false;$("why").textContent="Explain this decision"}};
+async function queue(){const body=$("qrows");
+  try{const rows=await api("/review-queue");body.textContent="";if(!rows.length)$("qmsg").textContent=$("qmsg").textContent||"Nothing is waiting.";
+    rows.forEach(c=>{const note=document.createElement("input");note.maxLength=500;note.setAttribute("aria-label","Note for "+c.claim_id);
+      const act=document.createElement("div");act.style.display="flex";act.style.gap="6px";
+      for(const [a,label] of [["approve","Approve"],["reject","Reject"]]){const b=document.createElement("button");b.className="btn alt";b.type="button";b.textContent=label;
+        b.onclick=async()=>{if(!$("reviewer").value.trim()||!note.value.trim()){$("qmsg").textContent="Enter your name and a note first.";return}
+          try{await api(`/claims/${encodeURIComponent(c.claim_id)}/review`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:a,reviewer:$("reviewer").value,note:note.value})});$("qmsg").textContent=c.claim_id+": "+label.toLowerCase()+" recorded";queue()}
+          catch(x){$("qmsg").textContent=x.message}};act.append(b)}
+      row(body,[c.claim_id,c.employee_id,c.vendor,c.total,c.rule+": "+c.reason,note,act])})}
+  catch(x){$("qmsg").textContent=x.message}}
+$("form").onsubmit=async e=>{e.preventDefault();$("err").textContent="";$("go").disabled=true;$("go").textContent="Reviewing…";
+  const keys=["claim_id","employee_id","grade","trip_purpose","travel_start","travel_end","submitted_on","bill_text"];
+  const body=Object.fromEntries(keys.map(k=>[k,$(k).value]));
+  body.prior_approval=$("prior_approval").checked;body.category=$("category").value||null;
+  try{const r=await api("/claims",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    $("empty").hidden=true;$("result").hidden=false;
+    shown=r.claim_id;$("whybox").hidden=true;$("verdict").className="verdict "+r.decision;$("vtext").textContent=NAMES[r.decision];$("vreason").textContent=r.reason;
+    $("meta").textContent="";[["Claim ID",r.claim_id],["Rule applied",r.rule],["Policy version",r.policy_version],["Bill read by",r.reader]].forEach(c=>row($("meta"),c,true));
+    if(r.already_processed)row($("meta"),["Note","This claim ID was already reviewed. The saved decision is shown."],true);
+    const x=r.details||{};$("trail").hidden=!x.checks;$("checks").textContent="";$("flags").textContent="";
+    if(x.checks){row($("meta"),["Within limits (Rs)",x.payable],true);
+      const M={pass:"✓ Pass",fail:"✕ Fail",hold:"! Hold",skipped:"– Skipped"};
+      x.checks.forEach(c=>{const s=document.createElement("strong");s.className=c.status;s.textContent=M[c.status];row($("checks"),[c.rule,s,c.detail],true)});
+      x.flags.forEach(f=>{const li=document.createElement("li");li.textContent="Check: "+f;$("flags").append(li)})}
+    $("fwrap").hidden=!r.fields;$("fields").textContent="";
+    if(r.fields){const L={vendor:"Vendor",bill_no:"Bill number",bill_date:"Bill date",time:"Time",category:"Type",total:"Total (Rs)",gst:"GST (Rs)",items_total:"Items total (Rs)",nights:"Nights",train_class:"Train class",gstin:"GSTIN"};
+      for(const k in L){const v=r.fields[k];if(v!==null&&v!==undefined||["vendor","bill_no","bill_date","total"].includes(k))row($("fields"),[L[k],v],true)}}
+    if(!r.already_processed){const tr=document.createElement("tr");[r.claim_id,body.employee_id,tag(r.decision),r.rule,r.reason].forEach(c=>{const td=document.createElement("td");td.append(c);tr.append(td)});$("logrows").prepend(tr);for(const k of ["n_all","n_"+r.decision])$(k).textContent=+$(k).textContent+1}
+  }catch(x){$("err").textContent=x.message}
+  $("go").disabled=false;$("go").textContent="Submit for review"};
+$("hform").onsubmit=async e=>{e.preventDefault();$("hrows").textContent="";$("hmsg").textContent="Searching…";
+  try{const rows=await api(`/employees/${encodeURIComponent($("h_emp").value)}/history?start=${$("h_from").value}&end=${$("h_to").value}`);
+    $("hmsg").textContent=rows.length+" record(s)";rows.forEach(r=>row($("hrows"),[r.expense_date,r.vendor,r.bill_no,r.amount,r.category]))}
+  catch(x){$("hmsg").textContent=x.message}};
+api("/version").then(v=>$("ver").textContent=`Policy ${v.policy} · Model: ${v.model}`).catch(()=>$("ver").textContent="Service unavailable");
+reset();
+</script>
+</body>
+</html>

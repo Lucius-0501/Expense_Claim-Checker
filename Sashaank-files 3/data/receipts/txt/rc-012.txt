@@ -1,0 +1,11 @@
+COPPER PAN FOOD COURT
+ST# 9153  TE# 1
+Receipt No: B0638810
+Date: 10/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1   271.43   271.43
+Filter Coffee     1   180.95   180.95
+Sub Total : 452.38
+GST : 22.62
+Total: 475.00
+# THANK YOU #

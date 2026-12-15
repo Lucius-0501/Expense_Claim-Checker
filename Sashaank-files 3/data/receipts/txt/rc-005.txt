@@ -1,0 +1,11 @@
+COPPER PAN FOOD COURT
+ST# 6018  TE# 6
+Receipt No: B5307918
+Date: 3?/0?/2026
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   274.86   274.86
+Butter Milk       1   183.24   183.24
+Sub Total : 458.10
+GST : 22.90
+Total: 481.00
+# THANK YOU #

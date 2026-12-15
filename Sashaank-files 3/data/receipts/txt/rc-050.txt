@@ -1,0 +1,11 @@
+RESTAURANT LOTUS LEAF
+ST# 7478  TE# 10
+Receipt No: B5772907
+Date: 13/04/2026
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   304.00   304.00
+Butter Milk       1   202.67   202.67
+Sub Total : 506.67
+GST : 25.33
+Total: 4?0.00
+# THANK YOU #

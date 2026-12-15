@@ -1,0 +1,15 @@
+NEEM TREE KITCHEN
+(DEMO-000000-X)
+48, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B7833231
+Date : 14/03/2026
+Cashier : USER
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   326.86   326.86
+Butter Milk       1   217.90   217.90
+Sub Total : 544.76
+GST : 27.24
+Grand Total : Rs 572.00

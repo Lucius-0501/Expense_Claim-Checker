@@ -1,0 +1,12 @@
+RESTAURANT LOTUS LEAF
+ST# 4383  TE# 7
+Receipt No: B9515476
+Date: 12/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1   127.43   127.43
+Butter Milk       1    84.95    84.95
+Sub Total : 212.38
+GST : 10.62
+Total: 223.00
+# THANK YOU #
+Total: 296.00 (corrected)

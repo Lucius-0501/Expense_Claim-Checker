@@ -1,0 +1,12 @@
+DEMO RAIL TICKETING
+(DEMO-000000-X)
+44, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B4612151
+Dated: 31-03-2026
+Table : 14
+Class: 3A
+======================================
+TOTAL :     Rs. 1259.00
+**************************************

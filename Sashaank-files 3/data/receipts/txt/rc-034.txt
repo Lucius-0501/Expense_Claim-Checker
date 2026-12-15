@@ -1,0 +1,12 @@
+PALM COURT DEMO INN
+(DEMO-000000-X)
+26, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B9822286
+Dated: 30-03-2026
+Table : 5
+Nights: 1
+======================================
+TOTAL :     Rs. 1614.00
+**************************************

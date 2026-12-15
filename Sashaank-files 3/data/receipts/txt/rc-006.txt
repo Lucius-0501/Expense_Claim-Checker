@@ -1,0 +1,15 @@
+RESTAURANT LOTUS LEAF
+(DEMO-000000-X)
+4, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B2912172
+Date : 06/03/2026
+Cashier : USER
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   172.00   172.00
+Filter Coffee     1   114.67   114.67
+Sub Total : 286.67
+GST : 14.33
+Grand Total : Rs 301.00

@@ -1,0 +1,11 @@
+PALM COURT DEMO INN
+(DEMO-000000-X)
+43, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B8547005
+Date : 03/04/2026
+Cashier : USER
+Nights: 1
+Grand Total : Rs 6930.00

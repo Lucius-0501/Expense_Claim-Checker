@@ -1,0 +1,16 @@
+NEEM TREE KITCHEN
+(DEMO-000000-X)
+62, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B2403689
+Dated: 04-04-2026
+Table : 5
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   336.00   336.00
+Filter Coffee     1   224.00   224.00
+Sub Total : 560.00
+GST : 28.00
+======================================
+TOTAL :     Rs. 588.00
+**************************************

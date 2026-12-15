@@ -1,0 +1,11 @@
+NEEM TREE KITCHEN
+ST# 3231  TE# 16
+Receipt No: B6238616
+Date: 09/04/2026
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1    72.00    72.00
+Lime Soda         1    48.00    48.00
+Sub Total : 120.00
+GST : 6.00
+Total: 126.00
+# THANK YOU #

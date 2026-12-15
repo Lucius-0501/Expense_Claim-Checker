@@ -1,0 +1,15 @@
+RESTAURANT LOTUS LEAF
+(DEMO-000000-X)
+17, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B8265759
+Date : 19/04/2026
+Cashier : USER
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   200.00   200.00
+Butter Milk       1   133.33   133.33
+Sub Total : 333.33
+GST : 16.67
+Grand Total : Rs 350.00

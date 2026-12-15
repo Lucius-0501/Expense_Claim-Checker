@@ -1,0 +1,16 @@
+COPPER PAN FOOD COURT
+(DEMO-000000-X)
+9, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B7049963
+Dated: 01-04-2026
+Table : 6
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   314.29   314.29
+Lime Soda         1   209.52   209.52
+Sub Total : 523.81
+GST : 26.19
+======================================
+TOTAL :     Rs. 550.00
+**************************************

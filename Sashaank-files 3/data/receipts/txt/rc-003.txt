@@ -1,0 +1,11 @@
+RESTAURANT LOTUS LEAF
+ST# 4403  TE# 14
+Receipt No: B1444733
+Date: 03/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   224.00   224.00
+Filter Coffee     1   149.33   149.33
+Sub Total : 373.33
+GST : 18.67
+Total: as per card slip
+# THANK YOU #

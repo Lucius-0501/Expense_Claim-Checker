@@ -1,0 +1,11 @@
+NEEM TREE KITCHEN
+ST# 4446  TE# 7
+Receipt No: b3330237
+Date: 01/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1   203.43   203.43
+Butter Milk       1   135.62   135.62
+Sub Total : 339.05
+GST : 16.95
+Total: 356.00
+# THANK YOU #

@@ -1,0 +1,16 @@
+COPPER PAN FOOD COURT
+(DEMO-000000-X)
+52, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B6914449
+Dated: 29-03-2026
+Table : 5
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1    96.57    96.57
+Butter Milk       1    64.38    64.38
+Sub Total : 160.95
+GST : 8.05
+======================================
+TOTAL :     Rs. 169.00
+**************************************

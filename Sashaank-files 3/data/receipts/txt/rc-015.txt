@@ -1,0 +1,11 @@
+COPPER PAN FOOD COURT
+ST# 7576  TE# 8
+Receipt No: B8613429
+Date: 13/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   246.86   246.86
+Lime Soda         1   164.57   164.57
+Sub Total : 411.43
+GST : 20.57
+Total: 616.00
+# THANK YOU #

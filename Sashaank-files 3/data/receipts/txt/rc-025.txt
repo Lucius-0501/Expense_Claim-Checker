@@ -1,0 +1,11 @@
+NEEM TREE KITCHEN
+ST# 7610  TE# 8
+Receipt No: B4127981
+Date: 22/03/2026
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   909.14   909.14
+Butter Milk       1   606.10   606.10
+Sub Total : 1515.24
+GST : 75.76
+Total: 1591.00
+# THANK YOU #

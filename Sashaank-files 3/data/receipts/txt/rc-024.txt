@@ -1,0 +1,11 @@
+DEMO RAIL TICKETING
+(DEMO-000000-X)
+36, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B0093578
+Date : 21/03/2026
+Cashier : USER
+Class: 1A
+Grand Total : Rs 2717.00

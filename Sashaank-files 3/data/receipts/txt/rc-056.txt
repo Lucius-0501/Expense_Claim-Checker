@@ -1,0 +1,10 @@
+SWIFTWAY DEMO TAXI
+(DEMO-000000-X)
+58, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B4113299
+Date : 18/04/2026
+Cashier : USER
+Grand Total : Rs 239.00

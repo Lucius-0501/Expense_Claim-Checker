@@ -1,0 +1,15 @@
+NEEM TREE KITCHEN
+(DEMO-000000-X)
+43, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B3330237
+Date : 01/03/2026
+Cashier : USER
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1   203.43   203.43
+Filter Coffee     1   135.62   135.62
+Sub Total : 339.05
+GST : 16.95
+Grand Total : Rs 356.00

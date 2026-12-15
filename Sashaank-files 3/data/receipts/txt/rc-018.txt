@@ -1,0 +1,16 @@
+COPPER PAN FOOD COURT
+(DEMO-000000-X)
+27, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B2787905
+Dated: 15-03-2026
+Table : 5
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   530.29   530.29
+Filter Coffee     1   353.52   353.52
+Sub Total : 883.81
+GST : 44.19
+======================================
+TOTAL :     Rs. 928.00
+**************************************

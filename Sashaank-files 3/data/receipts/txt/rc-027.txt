@@ -1,0 +1,12 @@
+LAKEVIEW DEMO LODGE
+(DEMO-000000-X)
+51, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B5177555
+Dated: 24-03-2026
+Table : 22
+Nights: 1
+======================================
+TOTAL :     Rs. 5341.00
+**************************************

@@ -1,0 +1,11 @@
+NEEM TREE KITCHEN
+ST# 5321  TE# 5
+Receipt No: B2016301
+Date: 05/04/2026
+ITEM            QTY    PRICE   AMOUNT
+Fried Rice        1   561.14   561.14
+Filter Coffee     1   374.10   374.10
+Sub Total : 935.24
+GST : 46.76
+Total: 982.00
+# THANK YOU #

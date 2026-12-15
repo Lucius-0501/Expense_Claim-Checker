@@ -1,0 +1,16 @@
+COPPER PAN FOOD COURT
+(DEMO-000000-X)
+24, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B2387711
+Dated: yesterday
+Table : 6
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1   224.00   224.00
+Butter Milk       1   149.33   149.33
+Sub Total : 373.33
+GST : 18.67
+======================================
+TOTAL :     Rs. 392.00
+**************************************

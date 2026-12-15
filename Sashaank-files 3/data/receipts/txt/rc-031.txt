@@ -1,0 +1,15 @@
+NEEM TREE KITCHEN
+(DEMO-000000-X)
+54, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+TAX INVOICE
+Invoice No : B5406483
+Date : 28/03/2026
+Cashier : USER
+ITEM            QTY    PRICE   AMOUNT
+Veg Meals         1   280.57   280.57
+Lime Soda         1   187.05   187.05
+Sub Total : 467.62
+GST : 23.38
+Grand Total : Rs 640.00

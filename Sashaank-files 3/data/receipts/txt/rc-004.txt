@@ -1,0 +1,15 @@
+RESTAURANT LOTUS LEAF
+(DEMO-000000-X)
+44, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B8088198
+Dated: 04-03-2026
+Table : 10
+ITEM            QTY    PRICE   AMOUNT
+Masala Dosa       1   273.14   273.14
+Butter Milk       1   182.10   182.10
+Sub Total : 455.24
+GST : 22.76
+======================================
+**************************************

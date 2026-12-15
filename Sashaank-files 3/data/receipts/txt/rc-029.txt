@@ -1,0 +1,11 @@
+SWIFTWAY DEMO TAXI
+(DEMO-000000-X)
+62, Sample Road, Demo Nagar
+GSTIN: DEMO-NOT-REAL
+--------------------------------------
+Bill No: B7382422
+Dated: 26-03-2026
+Table : 25
+======================================
+TOTAL :     Rs. 655.00
+**************************************
