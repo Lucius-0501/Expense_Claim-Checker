@@ -1,0 +1,13 @@
+version: "2.1"
+required_fields: [vendor, bill_no, bill_date, category, total]
+meal_daily_cap: {G1: 1125, G2: 1250, G3: 1500}
+cab_after: "21:00"
+hotel_night_cap: {G1: 2813, G2: 5625, G3: 9375}
+claim_window_days: 60
+train_classes:
+  G1: [SL, 3A, 2A]
+  G2: [SL, 3A, 2A, 1A]
+  G3: [SL, 3A, 2A, 1A]
+amount_tolerance: 1.0
+near_limit_share: 0.95
+near_limit_repeat: 3
