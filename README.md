@@ -166,6 +166,5 @@ Each member committed their own parts from their own GitHub account.
 
 | Member | GitHub | Parts |
 |---|---|---|
-| Vignesh Ramaswamy | | Database schema and indexes (`db/`), policy and limits (`policy/`), rule engine and claim service (`app/rules.py`, `app/service.py`, `app/db.py`), setup and query-plan scripts, tests, `docs/data_model.md`, `docs/limitations.md`, `docs/runbook.md`, README |
-| Mitra | | Bill reader (`app/extract.py`), LLM client and explanations (`app/llm.py`, `app/explain.py`), API and config (`app/api.py`, `app/config.py`), web page (`app/static/`), `docs/api.md`, `docs/architecture.md` |
-| Sashaank | | Data generators (`data/`), `DATA.md`, evaluation script and prediction files (`scripts/evaluate.py`, `eval/`), `docs/evaluation.md`, Docker, CI and dependency files |
+| Vignesh Ramaswamy | | Database schema and indexes (`db/`), policy and limits (`policy/`), rule engine and claim service (`app/rules.py`, `app/service.py`, `app/db.py`), API and config (`app/api.py`, `app/config.py`), setup and query-plan scripts, tests, `docs/api.md`, `docs/architecture.md`, `docs/data_model.md`, `docs/limitations.md`, `docs/runbook.md`, README |
+| Sashaank | | Data generators (`data/`), `DATA.md`, evaluation script and prediction files (`scripts/evaluate.py`, `eval/`), `docs/evaluation.md`, bill reader (`app/extract.py`), LLM client and explanations (`app/llm.py`, `app/explain.py`), web page (`app/static/`), Docker, CI and dependency files |
